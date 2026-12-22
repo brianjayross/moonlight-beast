@@ -97,11 +97,17 @@ jobs:
               ).splitlines()
 
           hook = os.environ["TOKEN_REGISTRY_WEBHOOK"]
+          candidates = [
+              filename for filename in changed
+              if Path(filename).suffix.lower() == ".json" and Path(filename).stem.isdigit()
+          ]
+          if not candidates:
+              print("No changed numeric per-token JSON files; collection-array exports are validated but not fanned out to Token Registry.")
+              raise SystemExit(0)
+
           sent = 0
-          for filename in changed:
+          for filename in candidates:
               path = Path(filename)
-              if path.suffix.lower() != ".json" or not path.stem.isdigit():
-                  continue
               record = json.loads(path.read_text(encoding="utf-8"))
               name = record.get("name")
               if not isinstance(name, str) or not name.strip():
@@ -118,5 +124,5 @@ jobs:
                       raise RuntimeError(f"Token Registry webhook returned HTTP {response.status}")
               sent += 1
 
-          print(f"Sent {sent} validated metadata record(s) to the Token Registry automation.")
+          print(f"Sent {sent} validated per-token record(s) to the Token Registry automation.")
           PY
