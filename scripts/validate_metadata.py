@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate Moonlight Beast per-token NFT metadata JSON files."""
+"""Validate Moonlight Beast per-token files or a collection-wide JSON export."""
 from __future__ import annotations
 import argparse
 import json
@@ -17,29 +17,37 @@ def _valid_cid(cid: str) -> bool:
         return True
     return bool(re.fullmatch(r"b[a-z2-7]{20,}", cid))
 
-def validate_file(path: Path, max_supply: int = 9999) -> list[str]:
-    errors: list[str] = []
-    label = str(path)
-    try:
-        data: Any = json.loads(path.read_text(encoding="utf-8"))
-    except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
-        return [f"{label}: invalid or unreadable JSON ({exc})"]
-    if not isinstance(data, dict):
-        return [f"{label}: top-level JSON value must be an object"]
+def _token_id_from_name(name: Any) -> int | None:
+    if not isinstance(name, str):
+        return None
+    match = re.search(r"#(\d+)\s*$", name)
+    return int(match.group(1)) if match else None
 
-    token_id: int | None = None
-    if path.stem.isdigit():
-        token_id = int(path.stem)
-    else:
-        errors.append(f"{label}: filename must be the numeric Token ID, e.g. 123.json")
-    if token_id is not None and not 1 <= token_id <= max_supply:
+def _derive_token_id(record: dict[str, Any], path: Path, use_filename: bool) -> int | None:
+    if use_filename and path.stem.isdigit():
+        return int(path.stem)
+    if record.get("token_id") is not None:
+        try:
+            return int(record["token_id"])
+        except (TypeError, ValueError):
+            return None
+    return _token_id_from_name(record.get("name"))
+
+def _validate_record(data: Any, label: str, token_id: int | None, max_supply: int) -> list[str]:
+    errors: list[str] = []
+    if not isinstance(data, dict):
+        return [f"{label}: metadata record must be a JSON object"]
+
+    if token_id is None:
+        errors.append(f"{label}: cannot determine Token ID; use a numeric filename, token_id field, or name ending in #TokenID")
+    elif not 1 <= token_id <= max_supply:
         errors.append(f"{label}: Token ID {token_id} is outside 1..{max_supply}")
 
-    if "token_id" in data and token_id is not None:
+    if "token_id" in data:
         try:
             embedded_id = int(data["token_id"])
-            if embedded_id != token_id:
-                errors.append(f"{label}: embedded token_id {embedded_id} does not match filename ID {token_id}")
+            if token_id is not None and embedded_id != token_id:
+                errors.append(f"{label}: embedded token_id {embedded_id} does not match resolved ID {token_id}")
         except (TypeError, ValueError):
             errors.append(f"{label}: token_id must be an integer when supplied")
 
@@ -49,10 +57,9 @@ def validate_file(path: Path, max_supply: int = 9999) -> list[str]:
             errors.append(f"{label}: required field '{field}' must be a non-empty string")
 
     name = data.get("name")
-    if isinstance(name, str) and token_id is not None:
-        match = re.search(r"#(\d+)\s*$", name)
-        if match and int(match.group(1)) != token_id:
-            errors.append(f"{label}: name suffix #{match.group(1)} does not match filename ID {token_id}")
+    name_id = _token_id_from_name(name)
+    if name_id is not None and token_id is not None and name_id != token_id:
+        errors.append(f"{label}: name suffix #{name_id} does not match Token ID {token_id}")
 
     image = data.get("image")
     if isinstance(image, str) and image.strip():
@@ -99,19 +106,58 @@ def validate_file(path: Path, max_supply: int = 9999) -> list[str]:
         errors.append(f"{label}: trait order must be {', '.join(expected)}; found {', '.join(found)}")
     return errors
 
+def _load_json(path: Path) -> Any:
+    return json.loads(path.read_text(encoding="utf-8"))
+
+def validate_file(path: Path, max_supply: int = 9999) -> list[str]:
+    try:
+        data = _load_json(path)
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
+        return [f"{path}: invalid or unreadable JSON ({exc})"]
+
+    if isinstance(data, list):
+        if not data:
+            return [f"{path}: collection JSON array is empty"]
+        errors: list[str] = []
+        for index, record in enumerate(data):
+            token_id = _derive_token_id(record, path, use_filename=False) if isinstance(record, dict) else None
+            errors.extend(_validate_record(record, f"{path}[{index}]", token_id, max_supply))
+        return errors
+
+    if isinstance(data, dict):
+        token_id = _derive_token_id(data, path, use_filename=True)
+        return _validate_record(data, str(path), token_id, max_supply)
+
+    return [f"{path}: top-level JSON must be a metadata object or an array of metadata objects"]
+
+def _ids_in_file(path: Path) -> list[int]:
+    try:
+        data = _load_json(path)
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError):
+        return []
+    if isinstance(data, list):
+        return [
+            token_id for record in data if isinstance(record, dict)
+            for token_id in [_derive_token_id(record, path, use_filename=False)]
+            if token_id is not None
+        ]
+    if isinstance(data, dict):
+        token_id = _derive_token_id(data, path, use_filename=True)
+        return [token_id] if token_id is not None else []
+    return []
+
 def validate_directory(metadata_dir: Path, max_supply: int = 9999) -> tuple[list[str], int]:
     files = sorted(metadata_dir.rglob("*.json"))
     if not files:
         return [f"No metadata JSON files found under {metadata_dir}"], 0
     errors: list[str] = []
-    seen_ids: dict[int, Path] = {}
+    seen_ids: dict[int, str] = {}
     for path in files:
-        if path.stem.isdigit():
-            token_id = int(path.stem)
+        for token_id in _ids_in_file(path):
             if token_id in seen_ids:
                 errors.append(f"{path}: duplicate Token ID {token_id}; also found in {seen_ids[token_id]}")
             else:
-                seen_ids[token_id] = path
+                seen_ids[token_id] = str(path)
         errors.extend(validate_file(path, max_supply=max_supply))
     return errors, len(files)
 
