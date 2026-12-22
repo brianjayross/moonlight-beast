@@ -1,10 +1,10 @@
 # Metadata Validation
 
-The Moonlight Beast validator checks each per-token JSON file before IPFS upload or minting.
+The Moonlight Beast validator checks metadata before IPFS upload or minting. It supports both individual token files and one collection-wide JSON array export.
 
-## File convention
+## Supported file layouts
 
-Store one JSON metadata file per Token ID:
+Individual files:
 
 ~~~text
 metadata/
@@ -14,7 +14,14 @@ metadata/
   9999.json
 ~~~
 
-The filename stem is the Token ID. The validator checks that IDs are within the 1–9,999 supply range, that no ID appears twice, and that a trailing `#TokenID` in the NFT name agrees with the filename when present.
+Or one collection export:
+
+~~~text
+metadata/
+  moonlightbeastmetadata.json
+~~~
+
+For individual files, the numeric filename is the Token ID. For collection arrays, the validator derives the Token ID from an optional `token_id` property or a trailing `#TokenID` in the NFT name.
 
 ## Required metadata fields
 
@@ -30,7 +37,7 @@ The required trait order is:
 6. Accessory
 7. Aura (optional; when present it must be last)
 
-Trait labels must match exactly. Each trait type may appear only once, and each value must be non-empty. The validator reports issues; it never rewrites metadata.
+Trait labels must match exactly. Each trait type may appear only once, each value must be non-empty, and Token IDs must be unique and within 1–9,999. The validator reports issues; it never rewrites metadata.
 
 ## Run locally
 
@@ -41,12 +48,10 @@ PYTHONPATH=scripts python -m unittest discover -s tests -v
 
 ## GitHub Actions
 
-The Metadata Validation workflow runs the unit tests on relevant pushes and pull requests. If a `metadata/` folder with JSON files is present, it validates the full folder. Until production JSON files are committed to this repository, CI reports that metadata validation was skipped rather than pretending the collection passed.
+The Metadata Validation workflow runs unit tests on relevant pushes and pull requests. If a `metadata/` folder with JSON files is present, it validates every JSON file, whether it is a single-token object or a collection array.
 
-This workflow is validation-only. It does not upload to IPFS, write to a spreadsheet, or submit blockchain transactions.
+On a successful push to `main`, changed numeric per-token JSON files can be handed off to the private Zapier Token Registry automation. The handoff sends the Token ID and NFT name only; Zapier verifies the corresponding spreadsheet row and writes only the Token ID cell in column C when blank.
 
-## Token Registry handoff
+To enable this handoff, add a GitHub Actions repository secret named `MOONLIGHT_TOKEN_REGISTRY_WEBHOOK` containing the active webhook URL shown by the Zapier workflow trigger. Until that secret is configured, CI validates metadata and reports that the handoff is waiting; it does not claim that records were synchronized.
 
-On a successful push to `main`, the validation workflow can hand off each changed per-token JSON file to the private Zapier Token Registry automation. It sends only the numeric filename Token ID and the metadata `name`. The Zapier workflow checks the matching NFT row and writes only the Token ID cell in column C when that cell is blank.
-
-To enable this handoff, add a GitHub Actions repository secret named `MOONLIGHT_TOKEN_REGISTRY_WEBHOOK` containing the active webhook URL shown by the Zapier workflow trigger. Until that secret is configured, CI still validates metadata and reports that the handoff is waiting; it does not claim that records were synchronized.
+This workflow is validation-only. It does not upload to IPFS or submit blockchain transactions.
