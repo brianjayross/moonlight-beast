@@ -1,114 +1,59 @@
-# 🌙 Moonlight Beast
+# Moonlight Beast
 
-Official public repository for the Moonlight Beast NFT collection.
+**A mythic digital brand of moonlit creatures and cosmic lore.**
 
-## Overview
+Moonlight Beast is a digital collectibles project built around original creature artwork, distinct visual traits, and an expanding world of mythic lore. This repository is the public home for project documentation and development planning.
 
-Moonlight Beast is a unique and collectible NFT series featuring digital assets with unique traits, characteristics, and rarity levels. Each NFT is a blockchain-verified digital collectible.
+## Collection specifications
 
-## Collection Details
+| Item | Project specification |
+|---|---|
+| Collection supply | 9,999 |
+| Token standard | ERC-1155 |
+| Target network | Polygon |
+| Creator royalty target | 10% |
+| Metadata storage | IPFS |
 
-- **Total Supply:** 9,999
-- **Blockchain:** Ethereum/Polygon
-- **Contract Address:** [0x...]
-- **Standard:** ERC-1155
-- **Launch Date:** Novemeber 2026
+These are project specifications, not proof of deployment or live minting. Contract addresses, verified explorer links, marketplace links, and launch details will be published after confirmation.
 
-## Getting Started
+## Current priorities
 
-### How to Buy
+1. Finalize artwork and trait/name-file consistency.
+2. Validate the full metadata set and attribute structure.
+3. Upload final artwork and metadata to IPFS and verify CIDs.
+4. Test Token ID assignment and metadata registry automation.
+5. Complete ERC-1155 contract review, deployment preparation, and minting tests.
+6. Publish verified deployment and marketplace information only after confirmation.
 
-1. Visit our collection on marketplace platforms:
-   - [OpenSea](https://opensea.io/)
-   - [Rarible](https://rarible.com/)
-   - [LooksRare](https://looksrare.org/)
+## Metadata attribute order
 
-2. Connect your Web3 wallet (MetaMask, WalletConnect, etc.)
-3. Browse and purchase your Moonlight Beast NFT
+1. Head Features
+2. Eyes
+3. Face
+4. Background
+5. Body Type
+6. Accessory
+7. Aura (when present)
+
+Use the exact approved trait labels and values from the collection name files. Do not invent or silently normalize trait values during production.
 
 ## Documentation
 
-- 📖 [Technical Documentation](./docs/TECHNICAL.md)
-- 🗺️ [Roadmap](./docs/ROADMAP.md) 
-- ❓ [FAQ](./docs/FAQ.md)
+- [Technical documentation](./docs/TECHNICAL.md)
+- [Project roadmap](./docs/ROADMAP.md)
+- [FAQ](./docs/FAQ.md)
 
-## Smart Contracts
+## Security and contributions
 
-### Mainnet
-- **Contract Address:** `0x...`
-- **Etherscan:** [Link]
-- **OpenSea Collection:** [https://opensea.io/collection/moonlightbeast]
+Review [CONTRIBUTING.md](./CONTRIBUTING.md) before contributing. Never commit private keys, seed phrases, API secrets, wallet credentials, or unredacted security-incident information.
 
-### Testnet
-- **Goerli:** `0x...`
-- **Sepolia:** `0x...`
+Official website, social accounts, Discord invite, contract address, and marketplace links will be added after their destinations are verified.
 
-## Community & Links
+## Risk notice
 
-- 🌐 **Website:** https://www.moonlightbeast.com/
-- 🐦 **Twitter:** [@moonlightbeastt](https://twitter.com)
-- 💬 **Discord:** [(https://discord.gg/HJQsA4UHq )](https://discord.gg)
-- 📧 **Email:** brian@moonlightbeast.com
-- 🌍 **OpenSea:** [https://opensea.io/collection/moonlightbeast]
-  
-  
-
-## Contributing
-
-We welcome contributions from the community! Please see [CONTRIBUTING.md](./CONTRIBUTING.md) for guidelines.
-
-## Code of Conduct
-
-Please review our [Code of Conduct](./CODE_OF_CONDUCT.md) to understand our community standards.
-
-## License
-
-This project is licensed under the [MIT License](./LICENSE) - see the LICENSE file for details.
-
-## Roadmap
-
-### Phase 1: Foundation ✅
-- [x] Smart contract development
-- [x] Contract security audit
-- [x] Collection launch
-
-### Phase 2: Growth
-- [ ] Secondary marketplace integration
-- [ ] Staking mechanism
-- [ ] Community events
-
-### Phase 3: Evolution
-- [ ] Utility implementation
-- [ ] Governance features
-- [ ] Ecosystem expansion
-
-[View detailed roadmap](./docs/ROADMAP.md)
-
-## FAQ
-
-**Q: How do I verify the authenticity of my NFT?**
-A: All Moonlight Beast NFTs are verified on-chain. Check the contract address and your wallet on a blockchain explorer.
-
-**Q: What are gas fees?**
-A: Gas fees are blockchain transaction costs. They vary based on network congestion.
-
-**Q: Can I resell my NFT?**
-A: Yes! You can sell your NFT on any supported marketplace at any time.
-
-[Read more FAQs](./docs/FAQ.md)
-
-## Security
-
-- Smart contracts audited by [Audit Firm Name]
-- Transparent supply management
-- Non-upgradeable contract design
-
-## Disclaimer
-
-Moonlight Beast NFTs are digital collectibles with no guaranteed value. Cryptocurrency and NFT markets are volatile. Do your own research before investing.
+Digital collectibles and crypto-assets are volatile and may lose value. Nothing in this repository is financial, investment, or legal advice. Verify contract addresses and transaction details using trusted sources before interacting with a collection.
 
 ---
 
-**Made with 🌙 by Brian Ross/Moonlight**
-
-Last Updated: 2026-01-02
+**Moonlight Beast**  
+Documentation maintained by the project team.
