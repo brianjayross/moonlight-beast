@@ -55,3 +55,5 @@ On a successful push to `main`, changed numeric per-token JSON files can be hand
 To enable this handoff, add a GitHub Actions repository secret named `MOONLIGHT_TOKEN_REGISTRY_WEBHOOK` containing the active webhook URL shown by the Zapier workflow trigger. Until that secret is configured, CI validates metadata and reports that the handoff is waiting; it does not claim that records were synchronized.
 
 This workflow is validation-only. It does not upload to IPFS or submit blockchain transactions.
+
+**Important handoff detail:** the validator accepts either a collection-wide JSON array or individual numeric files. The current GitHub-to-Zapier handoff deliberately sends only changed numeric per-token files (for example, `123.json`). It does not fan out a 9,999-record collection array into thousands of Zapier runs. If you keep one collection-wide file, validation works, but Token Registry synchronization remains a separate controlled batch step.
