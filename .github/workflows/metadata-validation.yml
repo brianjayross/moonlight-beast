@@ -35,6 +35,8 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -60,3 +62,61 @@ jobs:
           fi
 
           python scripts/validate_metadata.py --metadata-dir "$METADATA_DIR" --max-supply 9999
+
+      - name: Send validated metadata records to Token Registry
+        if: github.event_name == 'push' && success()
+        env:
+          TOKEN_REGISTRY_WEBHOOK: ${{ secrets.MOONLIGHT_TOKEN_REGISTRY_WEBHOOK }}
+          BEFORE_SHA: ${{ github.event.before }}
+          AFTER_SHA: ${{ github.sha }}
+        shell: bash
+        run: |
+          if [ -z "$TOKEN_REGISTRY_WEBHOOK" ]; then
+            echo "::notice::Token Registry handoff is waiting for the MOONLIGHT_TOKEN_REGISTRY_WEBHOOK repository secret."
+            exit 0
+          fi
+
+          python - <<'PY'
+          import json
+          import os
+          import subprocess
+          import urllib.request
+          from pathlib import Path
+
+          before = os.environ.get("BEFORE_SHA", "")
+          after = os.environ["AFTER_SHA"]
+          if not before or before == "0" * 40:
+              changed = subprocess.check_output(
+                  ["git", "ls-tree", "-r", "--name-only", after, "metadata/"],
+                  text=True,
+              ).splitlines()
+          else:
+              changed = subprocess.check_output(
+                  ["git", "diff", "--name-only", before, after, "--", "metadata/"],
+                  text=True,
+              ).splitlines()
+
+          hook = os.environ["TOKEN_REGISTRY_WEBHOOK"]
+          sent = 0
+          for filename in changed:
+              path = Path(filename)
+              if path.suffix.lower() != ".json" or not path.stem.isdigit():
+                  continue
+              record = json.loads(path.read_text(encoding="utf-8"))
+              name = record.get("name")
+              if not isinstance(name, str) or not name.strip():
+                  raise ValueError(f"{filename}: metadata name is missing")
+              payload = {"new": {"data": {"f1": int(path.stem), "f2": name.strip()}}}
+              request = urllib.request.Request(
+                  hook,
+                  data=json.dumps(payload).encode("utf-8"),
+                  headers={"Content-Type": "application/json"},
+                  method="POST",
+              )
+              with urllib.request.urlopen(request, timeout=30) as response:
+                  if response.status < 200 or response.status >= 300:
+                      raise RuntimeError(f"Token Registry webhook returned HTTP {response.status}")
+              sent += 1
+
+          print(f"Sent {sent} validated metadata record(s) to the Token Registry automation.")
+          PY
