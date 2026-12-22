@@ -1,0 +1,62 @@
+name: Moonlight Beast Metadata Validation
+
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - "metadata/**/*.json"
+      - "scripts/**"
+      - "tests/**"
+      - "docs/METADATA_VALIDATION.md"
+      - ".github/workflows/metadata-validation.yml"
+  pull_request:
+    branches: ["main"]
+    paths:
+      - "metadata/**/*.json"
+      - "scripts/**"
+      - "tests/**"
+      - "docs/METADATA_VALIDATION.md"
+      - ".github/workflows/metadata-validation.yml"
+  workflow_dispatch:
+    inputs:
+      metadata_dir:
+        description: "Folder containing per-token JSON files"
+        required: false
+        default: "metadata"
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate metadata and tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run validator unit tests
+        run: PYTHONPATH=scripts python -m unittest discover -s tests -v
+
+      - name: Validate production metadata when present
+        env:
+          METADATA_DIR: ${{ github.event.inputs.metadata_dir || 'metadata' }}
+        shell: bash
+        run: |
+          if [ ! -d "$METADATA_DIR" ]; then
+            echo "::warning::No metadata directory found at $METADATA_DIR; unit tests passed, production metadata validation is pending."
+            exit 0
+          fi
+
+          if ! find "$METADATA_DIR" -type f -name '*.json' -print -quit | grep -q .; then
+            echo "::warning::No per-token JSON files found under $METADATA_DIR; unit tests passed, production metadata validation is pending."
+            exit 0
+          fi
+
+          python scripts/validate_metadata.py --metadata-dir "$METADATA_DIR" --max-supply 9999
