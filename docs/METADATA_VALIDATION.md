@@ -44,3 +44,9 @@ PYTHONPATH=scripts python -m unittest discover -s tests -v
 The Metadata Validation workflow runs the unit tests on relevant pushes and pull requests. If a `metadata/` folder with JSON files is present, it validates the full folder. Until production JSON files are committed to this repository, CI reports that metadata validation was skipped rather than pretending the collection passed.
 
 This workflow is validation-only. It does not upload to IPFS, write to a spreadsheet, or submit blockchain transactions.
+
+## Token Registry handoff
+
+On a successful push to `main`, the validation workflow can hand off each changed per-token JSON file to the private Zapier Token Registry automation. It sends only the numeric filename Token ID and the metadata `name`. The Zapier workflow checks the matching NFT row and writes only the Token ID cell in column C when that cell is blank.
+
+To enable this handoff, add a GitHub Actions repository secret named `MOONLIGHT_TOKEN_REGISTRY_WEBHOOK` containing the active webhook URL shown by the Zapier workflow trigger. Until that secret is configured, CI still validates metadata and reports that the handoff is waiting; it does not claim that records were synchronized.
