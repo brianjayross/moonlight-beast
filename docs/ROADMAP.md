@@ -1,222 +1,108 @@
 # Moonlight Beast Roadmap
 
-A comprehensive roadmap for the Moonlight Beast NFT collection and ecosystem development.
+This roadmap reflects the project's current production priorities. Dates and milestone status should be updated only when supported by completed work and verifiable evidence.
 
-## Project Timeline
+## Project direction
 
-```
-Q1 2026 │ Q2 2026 │ Q3 2026 │ Q4 2026 │ Q1 2027
-────────┼─────────┼─────────┼─────────┼─────────
-Phase 1 │ Phase 2 │ Phase 2 │ Phase 3 │ Phase 3
-```
+Moonlight Beast is a mythic digital brand of moonlit creatures and cosmic lore. The collection plan is 9,999 ERC-1155 collectibles on Polygon, with a 10% creator royalty target. These are project specifications; deployment, minting, and marketplace availability must be independently verified before being announced as live.
 
----
+## Phase 1 — Collection production
 
-## Phase 1: Foundation (Q1 2026)
+**Goal:** Establish a complete, internally consistent collection package.
 
-### ✅ Completed
-- [x] Smart contract development
-- [x] Contract security audit
-- [x] Metadata schema design
-- [x] Art and asset generation
-- [x] Community establishment
-- [x] Website launch
+- [ ] Finalize artwork and approved filenames.
+- [ ] Reconcile trait files with the master metadata workbook.
+- [ ] Standardize trait labels and values.
+- [ ] Confirm attribute order: Head Features, Eyes, Face, Background, Body Type, Accessory, Aura (when present).
+- [ ] Validate the metadata set for required fields, valid JSON, duplicates, and trait consistency.
+- [ ] Confirm collection supply and Token ID mapping.
 
-### 🚀 In Progress
-- [ ] Collection minting
-- [ ] Marketplace listings
-- [ ] Community onboarding
-- [ ] Initial liquidity
+**Exit criteria:** The collection registry and metadata pass validation, and every asset maps to its intended token record.
 
-### 📋 Planned
-- [ ] Discord server optimization
-- [ ] Community guidelines enforcement
-- [ ] Initial holder benefits
+## Phase 2 — IPFS and metadata registry
 
----
+**Goal:** Make collection assets and metadata reliably addressable.
 
-## Phase 2: Growth & Engagement (Q2-Q3 2026)
+- [ ] Upload final artwork to IPFS.
+- [ ] Record and verify image CIDs and filenames.
+- [ ] Generate metadata JSON using verified image URIs.
+- [ ] Upload metadata JSON to IPFS.
+- [ ] Record metadata CIDs and Token ID mappings.
+- [ ] Test gateway resolution and inspect representative metadata records.
+- [ ] Establish a repeatable upload and validation procedure.
 
-### Community Building
-- [ ] Discord server expansion
-- [ ] Twitter community growth
-- [ ] Community events and contests
-- [ ] Monthly holder AMAs
-- [ ] Community voting on decisions
+**Exit criteria:** Every production metadata record resolves to the correct image and has a recorded metadata URI.
 
-### Features & Integration
-- [ ] OpenSea integration ✅ (Done)
-- [ ] Rarible integration
-- [ ] LooksRare integration
-- [ ] Secondary marketplace support
-- [ ] Royalty verification
+## Phase 3 — Contract and minting readiness
 
-### Content & Media
-- [ ] Behind-the-scenes content
-- [ ] Creator interviews
-- [ ] Community spotlights
-- [ ] Educational content
-- [ ] Marketing campaigns
+**Goal:** Validate the ERC-1155 minting path before production execution.
 
-### Utility Development (Early)
-- [ ] Holder perks system
-- [ ] Exclusive content access
-- [ ] Community Discord roles
-- [ ] Early access to future drops
-- [ ] Merchandise discounts
+- [ ] Review contract source against the 9,999-token collection plan.
+- [ ] Verify access controls, mint limits, batch behavior, and URI handling.
+- [ ] Verify the intended royalty implementation and recipient.
+- [ ] Run automated contract tests and test-network transactions.
+- [ ] Review deployment configuration and administrative roles.
+- [ ] Complete an independent security review appropriate to the final contract.
+- [ ] Record deployment address, transaction, chain ID, and source verification after deployment.
+- [ ] Test minting against the registry, including failure handling and retry procedures.
 
----
+**Exit criteria:** Contract behavior is tested, deployment details are recorded, and minting passes a controlled test.
 
-## Phase 3: Expansion & Evolution (Q3-Q4 2026 & Beyond)
+## Phase 4 — Launch operations
 
-### Utility Implementation
-- [ ] Staking mechanism
-- [ ] Reward distribution system
-- [ ] Governance token (potential)
-- [ ] DAO treasury management
-- [ ] Voting power based on holdings
+**Goal:** Launch with accurate public information and reliable support.
 
-### Ecosystem Expansion
-- [ ] Partnership with other projects
-- [ ] Cross-chain bridge (Polygon, Arbitrum, etc.)
-- [ ] New collection releases
-- [ ] Limited edition drops
-- [ ] Seasonal events
+- [ ] Publish verified contract and marketplace links.
+- [ ] Publish the collection website and official community links.
+- [ ] Prepare launch announcements and educational content.
+- [ ] Publish wallet-safety and contract-verification guidance.
+- [ ] Establish customer/community support procedures.
+- [ ] Monitor mint transactions, metadata resolution, and marketplace display.
+- [ ] Reconcile sales and royalty reporting.
 
-### Metaverse & Gaming
-- [ ] Metaverse integration
-- [ ] Virtual world interaction
-- [ ] Gaming utilities
-- [ ] Play-to-earn mechanics
-- [ ] Metaverse partnerships
+**Exit criteria:** Public launch information is verified, operational ownership is assigned, and post-launch monitoring is active.
 
-### Advanced Features
-- [ ] Enhanced metadata
-- [ ] Dynamic NFTs
-- [ ] Trait evolution system
-- [ ] Rarity updates
-- [ ] Special edition releases
+## Phase 5 — Brand and ecosystem development
 
----
+**Goal:** Expand the Moonlight Beast brand after the core collection is stable.
 
-## Long-term Vision (2027+)
+- [ ] Expand mythic lore and character storytelling.
+- [ ] Develop consistent social and educational content.
+- [ ] Explore merchandise and other brand extensions.
+- [ ] Evaluate holder experiences and community benefits.
+- [ ] Assess future token or Moon Coin concepts only after legal, technical, and economic review.
+- [ ] Explore partnerships and additional digital experiences.
 
-### Ecosystem Development
-- Real-world utility partnerships
-- Exclusive experiences for holders
-- Physical merchandise
-- Virtual real estate in metaverse
-- Licensing opportunities
+These items are exploratory and are not promises of delivery, token issuance, yield, or financial return.
 
-### Technology
-- Layer 2 optimization
-- Gas-free transactions (via Layer 2)
-- Enhanced scalability
-- Multi-chain presence
-- Web3 integrations
+## Operating priorities
 
-### Community Governance
-- Full DAO implementation
-- Community-driven decisions
-- Treasury management by holders
-- Voting on new features
-- Proposal system
+1. Metadata and asset correctness.
+2. IPFS upload and URI verification.
+3. Smart-contract review and minting tests.
+4. Wallet and credential security.
+5. Launch communications and community operations.
+6. Longer-term utility and brand expansion.
 
-### Brand Expansion
-- Animated series (potential)
-- Gaming universe
-- Licensing partnerships
-- Mainstream collaborations
-- Real-world events
+## Release checklist
+
+A production release should not be marked complete until:
+
+- [ ] Collection supply and Token IDs reconcile.
+- [ ] Metadata and image links resolve correctly.
+- [ ] Contract address and network are independently verified.
+- [ ] Mint tests and access-control checks pass.
+- [ ] Wallet security procedures are in place.
+- [ ] Public links and launch statements are accurate.
+- [ ] Operational records and transaction hashes are retained.
+
+## Roadmap governance
+
+- Use evidence-based statuses: **Not started**, **In progress**, **Blocked**, or **Complete**.
+- Record an owner and target date for each active milestone in the project tracker.
+- Do not mark audits, deployments, integrations, listings, or launches complete without evidence.
+- Revisit priorities as production results and business requirements change.
 
 ---
 
-## Milestones
-
-### Q1 2026
-- [ ] **Week 1-2:** Smart contract finalization
-- [ ] **Week 2-3:** Security audit
-- [ ] **Week 3:** Community launch
-- [ ] **Week 4:** Collection mint launch
-
-### Q2 2026
-- [ ] **Month 1:** Secondary marketplace integration
-- [ ] **Month 1-2:** Community growth to 10K members
-- [ ] **Month 2:** First community event
-- [ ] **Month 3:** Holder benefits announcement
-
-### Q3 2026
-- [ ] **Month 1:** Staking mechanism launch
-- [ ] **Month 2:** Governance token discussion
-- [ ] **Month 3:** New collection announcement
-- [ ] **Month 3:** Metaverse partnership announcement
-
-### Q4 2026 & Beyond
-- [ ] **Month 1:** Cross-chain bridge launch
-- [ ] **Month 2:** First exclusive physical event
-- [ ] **Month 3:** Ecosystem partnership announcements
-- [ ] **Ongoing:** Community engagement and growth
-
----
-
-## Success Metrics
-
-We measure success through:
-
-### Community
-- Active Discord members
-- Twitter followers and engagement
-- Holder retention rate
-- Community-generated content
-
-### Technical
-- Smart contract security
-- Transaction success rate
-- Platform uptime
-- User experience scores
-
-### Business
-- Trading volume
-- Floor price stability/growth
-- Partnerships established
-- Media coverage
-
-### Engagement
-- Holder participation in governance
-- Event attendance
-- Content engagement rates
-- Community contributions
-
----
-
-## How to Stay Updated
-
-- 📧 **Subscribe** to our newsletter
-- 🐦 **Follow** [@YourHandle on Twitter](https://twitter.com/)
-- 💬 **Join** our [Discord](https://discord.gg/)
-- 🌐 **Visit** [moonlight-beast.example.com](https://example.com)
-
----
-
-## Feedback & Suggestions
-
-We value community input! Share your ideas:
-- 💬 Discord #suggestions channel
-- 🐦 Twitter mentions
-- 📧 feedback@example.com
-- 🗳️ Community polls
-
----
-
-## Notes
-
-- Roadmap is subject to change based on market conditions and community feedback
-- Dates are estimates and may shift
-- Community priorities may influence development order
-- Major updates will be announced on all platforms
-- This roadmap is a living document and will be updated regularly
-
----
-
-**Last Updated:** 2026-01-02  
-**Next Review:** Q2 2026
+**Last reviewed:** 2026-12-22
