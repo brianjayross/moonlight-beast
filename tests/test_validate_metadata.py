@@ -86,5 +86,14 @@ class MetadataValidationTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             self.assertTrue(any("name suffix" in e for e in validate_file(self.write(Path(tmp), "1.json", metadata(2)))))
 
+    def test_malformed_token_id_values_are_rejected_in_collection_array(self):
+        for malformed in (True, 1.5, "1", None):
+            with self.subTest(malformed=malformed):
+                with tempfile.TemporaryDirectory() as tmp:
+                    data = metadata()
+                    data["token_id"] = malformed
+                    errors = validate_file(self.write(Path(tmp), "collection.json", [data]))
+                    self.assertTrue(any("token_id must be an integer" in error for error in errors))
+
 if __name__ == "__main__":
     unittest.main()

@@ -32,7 +32,11 @@ Ready to code? Follow these steps:
 1. **Fork the repository**
 2. **Create a feature branch**: `git checkout -b feature/your-feature-name`
 3. **Make your changes** - Follow code style guidelines
-4. **Test your changes**: `npm test`
+4. **Test your changes**:
+   ```bash
+   PYTHONPATH=scripts python -m unittest discover -s tests -v
+   python scripts/validate_metadata.py --metadata-dir metadata --max-supply 9999
+   ```
 5. **Commit and push**: `git push origin feature/your-feature-name`
 6. **Create a Pull Request** with a clear description
 
