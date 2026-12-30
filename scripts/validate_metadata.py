@@ -23,14 +23,16 @@ def _token_id_from_name(name: Any) -> int | None:
     match = re.search(r"#(\d+)\s*$", name)
     return int(match.group(1)) if match else None
 
+def _integer_token_id(value: Any) -> int | None:
+    if isinstance(value, bool) or not isinstance(value, int):
+        return None
+    return value
+
 def _derive_token_id(record: dict[str, Any], path: Path, use_filename: bool) -> int | None:
     if use_filename and path.stem.isdigit():
         return int(path.stem)
     if record.get("token_id") is not None:
-        try:
-            return int(record["token_id"])
-        except (TypeError, ValueError):
-            return None
+        return _integer_token_id(record["token_id"])
     return _token_id_from_name(record.get("name"))
 
 def _validate_record(data: Any, label: str, token_id: int | None, max_supply: int) -> list[str]:
@@ -44,12 +46,12 @@ def _validate_record(data: Any, label: str, token_id: int | None, max_supply: in
         errors.append(f"{label}: Token ID {token_id} is outside 1..{max_supply}")
 
     if "token_id" in data:
-        try:
-            embedded_id = int(data["token_id"])
+        embedded_id = _integer_token_id(data["token_id"])
+        if embedded_id is None:
+            errors.append(f"{label}: token_id must be an integer when supplied")
+        else:
             if token_id is not None and embedded_id != token_id:
                 errors.append(f"{label}: embedded token_id {embedded_id} does not match resolved ID {token_id}")
-        except (TypeError, ValueError):
-            errors.append(f"{label}: token_id must be an integer when supplied")
 
     for field in ("name", "description", "image"):
         value = data.get(field)

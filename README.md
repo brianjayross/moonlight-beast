@@ -42,7 +42,6 @@ Use the exact approved trait labels and values from the collection name files. D
 - [Technical documentation](./docs/TECHNICAL.md)
 - [Project roadmap](./docs/ROADMAP.md)
 - [Metadata validation guide](./docs/METADATA_VALIDATION.md)
-- [FAQ](./docs/FAQ.md)
 
 ## Security and contributions
 
